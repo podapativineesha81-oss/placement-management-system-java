@@ -1,0 +1,198 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+class Placement {
+
+    private int studentId;
+    private String studentName;
+    private String company;
+    private String status;
+
+    public Placement(int studentId, String studentName, String company, String status) {
+        this.studentId = studentId;
+        this.studentName = studentName;
+        this.company = company;
+        this.status = status;
+    }
+
+    public int getStudentId() {
+        return studentId;
+    }
+
+    public void update(String studentName, String company, String status) {
+        this.studentName = studentName;
+        this.company = company;
+        this.status = status;
+    }
+
+    public void display() {
+        System.out.println("--------------------------------");
+        System.out.println("Student ID   : " + studentId);
+        System.out.println("Student Name : " + studentName);
+        System.out.println("Company      : " + company);
+        System.out.println("Status       : " + status);
+    }
+}
+
+public class PlacementManagementSystem {
+
+    static Scanner sc = new Scanner(System.in);
+    static ArrayList<Placement> placements = new ArrayList<>();
+    static int nextId = 1;
+
+    public static void main(String[] args) {
+
+        int choice;
+
+        do {
+
+            System.out.println("\n========== PLACEMENT MANAGEMENT SYSTEM ==========");
+            System.out.println("1. Add Placement Record");
+            System.out.println("2. View Placement Records");
+            System.out.println("3. Search Placement");
+            System.out.println("4. Update Placement");
+            System.out.println("5. Delete Placement");
+            System.out.println("6. Exit");
+
+            System.out.print("Enter Choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    addPlacement();
+                    break;
+
+                case 2:
+                    viewPlacements();
+                    break;
+
+                case 3:
+                    searchPlacement();
+                    break;
+
+                case 4:
+                    updatePlacement();
+                    break;
+
+                case 5:
+                    deletePlacement();
+                    break;
+
+                case 6:
+                    System.out.println("Thank You!");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice!");
+
+            }
+
+        } while (choice != 6);
+
+    }
+
+    static void addPlacement() {
+
+        sc.nextLine();
+
+        System.out.print("Enter Student Name: ");
+        String name = sc.nextLine();
+
+        System.out.print("Enter Company Name: ");
+        String company = sc.nextLine();
+
+        System.out.print("Enter Status (Selected/Rejected/Pending): ");
+        String status = sc.nextLine();
+
+        placements.add(new Placement(nextId++, name, company, status));
+
+        System.out.println("Placement Record Added Successfully.");
+
+    }
+
+    static void viewPlacements() {
+
+        if (placements.isEmpty()) {
+            System.out.println("No Placement Records Found.");
+            return;
+        }
+
+        for (Placement p : placements)
+            p.display();
+
+    }
+
+    static void searchPlacement() {
+
+        System.out.print("Enter Student ID: ");
+        int id = sc.nextInt();
+
+        for (Placement p : placements) {
+
+            if (p.getStudentId() == id) {
+                p.display();
+                return;
+            }
+
+        }
+
+        System.out.println("Placement Record Not Found.");
+
+    }
+
+    static void updatePlacement() {
+
+        System.out.print("Enter Student ID: ");
+        int id = sc.nextInt();
+        sc.nextLine();
+
+        for (Placement p : placements) {
+
+            if (p.getStudentId() == id) {
+
+                System.out.print("Enter New Student Name: ");
+                String name = sc.nextLine();
+
+                System.out.print("Enter New Company Name: ");
+                String company = sc.nextLine();
+
+                System.out.print("Enter New Status: ");
+                String status = sc.nextLine();
+
+                p.update(name, company, status);
+
+                System.out.println("Placement Record Updated Successfully.");
+                return;
+
+            }
+
+        }
+
+        System.out.println("Placement Record Not Found.");
+
+    }
+
+    static void deletePlacement() {
+
+        System.out.print("Enter Student ID: ");
+        int id = sc.nextInt();
+
+        for (Placement p : placements) {
+
+            if (p.getStudentId() == id) {
+
+                placements.remove(p);
+
+                System.out.println("Placement Record Deleted Successfully.");
+                return;
+
+            }
+
+        }
+
+        System.out.println("Placement Record Not Found.");
+
+    }
+
+}
